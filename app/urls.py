@@ -6,6 +6,6 @@ def index(_request):
     return JsonResponse({'service': 'django', 'databaseConfigured': bool(os.getenv('DATABASE_URL'))})
 
 def healthz(_request):
-    return HttpResponse(status=204)
+    return HttpResponse('ok', content_type='text/plain; charset=utf-8')
 
 urlpatterns = [path('', index), path('healthz', healthz)]
